@@ -8,6 +8,19 @@
 
 二向箔 (Erxiangpo) is a local-first runtime for long-running AI workflows whose `core/` uses only the Python standard library with no third-party dependencies. It provides a four-layer long-term memory, nightly maintenance, snapshot rollback, skill linting, a spending ledger and approval guardrails.
 
+## Which part is ready to eat first
+
+A short, honest guide to what is directly usable:
+
+| Layer | What it is | How to verify it yourself |
+|---|---|---|
+| 3-minute starter | `install.sh` + `tests/` + `演示/一键跑一圈.py` | `bash install.sh` → `python3 -m unittest discover -s tests` → `python3 演示/一键跑一圈.py`; 21/21 tests and the five-step loop should pass |
+| Ready to use as components | The six `core/` pieces: memory, nightly watch, rollback, lint, ledger, guardrails | Standard library only; run the commands in the capabilities section and take only what you need |
+| Ready to copy | `skills/` library (119 linted and passing) | Copy folders into a supporting agent product's skill directory; no full runtime install required |
+| Not ready to bite yet | Optional `tools/`, public-benchmark claims, automatic enforcement by guardrails | Some `tools/` need third-party packages; no public benchmarks yet; guardrails must be consulted by the caller and are not an automatic interceptor |
+
+In one line: **verify by running the tests and demo; take `core/` for components and `skills/` for practices — what runs is the real meat.**
+
 ## What it is / is not
 
 - **Is**: a set of local components for memory, maintenance, rollback, linting and budgeting that can be attached to any model and scheduled task.
